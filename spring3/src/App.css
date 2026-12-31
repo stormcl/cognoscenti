@@ -171,10 +171,6 @@
   line-height: 1.45;
 }
 
-.mobile-theme-selector {
-  display: none;
-}
-
 .brand {
   display: flex;
   align-items: center;
@@ -182,27 +178,45 @@
   min-height: 32px;
   padding: 0;
   color: #fff;
-  font-family: Inter, system-ui, sans-serif;
-  font-size: 22px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
   line-height: 1;
   text-decoration: none;
   flex-shrink: 0;
+}
+
+.brand-name {
+  display: block;
+  height: 18px;
+  width: auto;
 }
 
 .brand-logo {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
+  padding: 4px;
+  border: 1px solid #e1e7ee;
+  border-radius: 8px;
+  background: var(--mark-bg, #fff);
+  box-sizing: border-box;
 }
 
 .brand-logo img {
-  width: 48px;
-  height: 48px;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+}
+
+html[data-theme='weaver-midnight'] .brand-logo,
+html[data-theme='weaver-midnight'] .footer-mark,
+html[data-theme='weaver-depth'] .brand-logo,
+html[data-theme='weaver-depth'] .footer-mark,
+html[data-theme='additional-dark'] .brand-logo,
+html[data-theme='additional-dark'] .footer-mark {
+  background: transparent;
+  border-color: transparent;
+  padding: 0;
 }
 
 .sidebar nav {
@@ -267,7 +281,7 @@
 }
 
 .recent-updates .card-heading img {
-  filter: brightness(0);
+  filter: none;
 }
 
 .nav-item img.icon-on-dark {
@@ -651,6 +665,11 @@
   display: none;
 }
 
+/* Mobile artwork is hidden in the desktop sidebar. */
+.ask-weaver-mobile {
+  display: none;
+}
+
 .ask-weaver:hover {
   filter: brightness(0.97);
 }
@@ -672,7 +691,10 @@
   letter-spacing: 0.02em;
 }
 
-/* Header and workspace column */
+/* ==========================================
+  WORKSPACE LAYOUT
+  Maintains the vertical structure of the application header and main content
+========================================== */
 .workspace {
   display: flex;
   flex-direction: column;
@@ -680,6 +702,10 @@
   flex: 1;
 }
 
+/* ========================================
+  SITE HEADER
+  Shared header layout, positioning, and appearance across the application
+========================================== */
 .site-header {
   display: flex;
   align-items: center;
@@ -693,6 +719,8 @@
   z-index: 40;
 }
 
+/*  Header search field and focus states.
+    Hidden by default; displayed at larger breakpoints through responsive styles. */
 .header-search {
   display: none;
   align-items: center;
@@ -734,6 +762,9 @@
   outline-offset: 2px;
 }
 
+/* Mobile search control.
+   Provides access to search when the
+   full search input is hidden. */
 .header-search-toggle {
   display: inline-flex;
   align-items: center;
@@ -757,6 +788,9 @@
   background: rgba(255, 255, 255, 0.08);
 }
 
+/* Desktop header utilities.
+   Includes notifications, help, account
+   controls, and associated dropdown styling. */
 .header-tools {
   display: none;
   align-items: center;
@@ -820,6 +854,8 @@
   box-shadow: 0 0 0 2px var(--chrome);
 }
 
+/* Shared search field styling.
+   Used separately from the header search. */
 .search {
   display: flex;
   align-items: center;
@@ -870,6 +906,9 @@
   cursor: pointer;
 }
 
+/* Shared interactive controls.
+   Establishes consistent alignment and
+   button behavior across the application. */
 .workspace-selector {
   color: #fff;
   font-size: 13px;
@@ -886,22 +925,21 @@
   background: rgba(255, 255, 255, 0.08);
 }
 
+/* Mobile navigation toggle with an accessible touch target. */
 .menu-toggle {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   width: 44px;
   height: 44px;
-  margin: 0;
   padding: 0;
-  color: #fff;
-  background: transparent;
+  font-size: 30px;
   border: 0;
   border-radius: 8px;
-  font-size: 22px;
-  line-height: 1;
+  background: transparent;
+  color: #fff;
   cursor: pointer;
-  flex-shrink: 0;
 }
 
 .nav-backdrop {
@@ -1027,9 +1065,6 @@
 .title-row h1,
 .next-meeting h2 {
   letter-spacing: -1.1px;
-}
-
-.title-row h1 {
   font-size: clamp(28px, 4vw, 32px);
 }
 
@@ -1862,30 +1897,30 @@ footer {
   align-items: center;
   gap: 10px;
   color: #fff;
-  font-size: 16px;
-  font-weight: 600;
   text-decoration: none;
+}
+
+.footer-brand .brand-name {
+  height: 14px;
 }
 
 .footer-mark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
+  padding: 3px;
+  border: 1px solid #e1e7ee;
+  border-radius: 8px;
+  background: var(--mark-bg, #fff);
+  box-sizing: border-box;
 }
 
 .footer-mark img {
-  width: 40px;
-  height: 40px;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-}
-
-html[data-theme='primary-2'] .brand-logo img,
-html[data-theme='primary-2'] .footer-mark img,
-html[data-theme='additional-light'] .brand-logo img,
-html[data-theme='additional-light'] .footer-mark img {
-  filter: brightness(0) invert(1);
 }
 
 .footer-search {
@@ -2049,12 +2084,29 @@ a.header-search-toggle {
   flex-shrink: 0;
 }
 
-.theme-swatch.is-primary-1 {
-  background: linear-gradient(135deg, #132a41 50%, #87bbd7 50%);
+.theme-group {
+  margin: 8px 12px 2px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.theme-swatch.is-primary-2 {
-  background: linear-gradient(135deg, #003dad 50%, #1b97d1 50%);
+.theme-swatch.is-weaver-indigo {
+  background: linear-gradient(135deg, #1a2a3f 50%, #93bad4 50%);
+}
+
+.theme-swatch.is-weaver-midnight {
+  background: linear-gradient(135deg, #0f1620 50%, #93bad4 50%);
+}
+
+.theme-swatch.is-weaver-aqua {
+  background: linear-gradient(135deg, #2f7bb1 50%, #91d1e2 50%);
+}
+
+.theme-swatch.is-weaver-depth {
+  background: linear-gradient(135deg, #0a3148 50%, #91d1e2 50%);
 }
 
 .theme-swatch.is-additional-dark {
@@ -2164,6 +2216,10 @@ a.header-search-toggle {
   min-width: 0;
 }
 
+/* Mobile Create control is hidden by default. */
+.mobile-header-create {
+  display: none;
+}
 
 /* --------------------------------------------------------------------------
    Viewports
@@ -2179,52 +2235,10 @@ a.header-search-toggle {
     top: var(--header-h);
     left: 0;
     z-index: 20;
-    width: min(280px, 86vw);
+    width: 80vw;
+    box-sizing: border-box;
     height: calc(100svh - var(--header-h));
     box-shadow: 0 12px 32px rgba(35, 51, 50, 0.16);
-  }
-
-  .mobile-theme-selector {
-    display: block;
-    padding: 12px 16px;
-  }
-
-  .appearance-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    padding: 12px;
-    border: 0;
-    background: transparent;
-    color: var(--text);
-    font: inherit;
-    cursor: pointer;
-  }
-
-  .mobile-theme-options {
-    display: grid;
-    gap: 6px;
-    padding: 8px 0;
-  }
-
-  .mobile-theme-options button {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 12px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--surface);
-    color: var(--text);
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-  }
-
-  .mobile-theme-options button.is-selected {
-    border-color: var(--accent);
-    font-weight: 600;
   }
 
   .nav-backdrop {
@@ -2240,9 +2254,22 @@ a.header-search-toggle {
     display: none;
   }
 
+  /* Compact header spacing for mobile screens. */
   .site-header {
-    gap: 8px;
-    padding: 0 8px 0 4px;
+    gap: 4px;
+    padding: 0 8px;
+  }
+
+  /* Display the shared Create menu in the mobile header. */
+  .mobile-header-create {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  /* Remove the duplicate Create control from the mobile sidebar. */
+  .sidebar .primary-navigation > .menu {
+    display: none;
   }
 
   /* 44px hits the WCAG 2.5.5 target size used for icon controls on a phone. */
@@ -2275,19 +2302,144 @@ a.header-search-toggle {
     display: contents;
   }
 
-  .next-meeting { order: 1; }
-  .at-a-glance { order: 2; }
-  .recent-updates { order: 3; }
-  .people-card { order: 4; }
-  .my-actions { order: 5; }
-  .hierarchy { order: 6; }
-
-  .membership-access {
-    width: 100%;
+  /* Mobile next meeting card */
+  .next-meeting {
+    background: var(--accent-bg);
+    color: var(--text-h);
+    border-left: 3px solid var(--accent-2);
+    border-radius: 12px;
+    padding: 12px;
+    gap: 8px;
   }
 
-  .meeting-actions .button-light {
+  .next-meeting .eyebrow {
+    color: var(--text-muted);
+    font-size: 10px;
+  }
+
+  /* Restore icon contrast against the lighter meeting card. */
+  .next-meeting .eyebrow img {
+    filter: brightness(0);
+    opacity: 0.65;
+  }
+
+  .next-meeting .meeting-summary {
+    gap: 10px;
+  }
+
+  .next-meeting .date-tile {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border: 1px solid var(--accent-2);
+    border-radius: 8px;
+  }
+
+  .next-meeting h2 {
+    color: var(--text-h);
+    font-size: 16px;
+    line-height: 1.3;
+    letter-spacing: -0.3px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    margin-bottom: 2px;
+  }
+
+  .next-meeting p {
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  /* Display the meeting link in a single container. */
+  .next-meeting .zoom-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 4px 10px;
+    gap: 8px;
+  }
+
+  .next-meeting .zoom-chip {
+    background: transparent;
+    color: var(--text);
+    padding: 0;
+    font-size: 12px;
+  }
+
+  .next-meeting .copy-link {
+    color: var(--text-h);
+    font-size: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* Mobile meeting actions: primary action above secondary actions. */
+  .next-meeting .meeting-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .next-meeting .meeting-actions a {
     width: 100%;
+    min-height: 44px;
+    padding: 0 8px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* Primary meeting action spans both columns. */
+  .next-meeting .meeting-agenda {
+    grid-column: 1 / -1;
+    background: var(--accent);
+    color: #fff;
+    border: 1px solid transparent;
+  }
+
+  /* Secondary meeting actions share the second row. */
+  .next-meeting .meeting-zoom,
+  .next-meeting .meeting-open {
+    background: var(--surface);
+    color: var(--text-h);
+    border: 1px solid var(--accent-2);
+  }
+
+  /* Arrange workspace cards to match the mobile wireframe. */
+  .next-meeting { order: 1; }
+  .workspace-tasks { order: 2; }
+  .people-card { order: 3; }
+  .recent-updates { order: 4; }
+  .hierarchy { order: 5; }
+
+  .at-a-glance,
+  .my-actions {
+    display: none;
+  }
+
+  /* Compact workspace actions on mobile. */
+  .membership-access {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .membership-access .chip {
+    min-height: 44px;
+    padding: 0 10px;
+    border: 1px solid var(--accent-2);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text-h);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .membership-access .chip:hover {
+    background: var(--accent-bg);
   }
 
   .footer-columns {
@@ -2302,9 +2454,24 @@ a.header-search-toggle {
     width: 100%;
   }
 
-  .title-row h1,
-  .next-meeting h2 {
-    font-size: clamp(22px, 7vw, 28px);
+  /* Compact headings for mobile workspace layouts. */
+  .title-row h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+  }
+
+  /* Compact workspace status indicator. */
+  .title-row .status-badge {
+    font-size: 10px;
+    padding: 2px 8px;
+    gap: 4px;
+    border-radius: 999px;
+  }
+
+  .title-row .status-dot {
+    width: 6px;
+    height: 6px;
   }
 
   .document-list .tag,
@@ -2380,6 +2547,7 @@ a.header-search-toggle {
   .sidebar-collapsed .signed-out-copy,
   .sidebar-collapsed .sidebar-user,
   .sidebar-collapsed .section-label,
+  .sidebar-collapsed .sidebar-workspace-heading,
   .sidebar-collapsed .nav-item span,
   .sidebar-collapsed .nav-count,
   .sidebar-collapsed .workspace-name,
@@ -2449,7 +2617,10 @@ a.header-search-toggle {
     min-width: 160px;
   }
 }
-
+/* ========================================
+  TABLET LAYOUT (768px-1023px)
+  Stacks homepage content and adjusts header spacing for medium screens 
+========================================== */
 @media (min-width: 768px) and (max-width: 1023px) {
   /* Keep homepage cards stacked so the sidebar rail still has room. */
   .glance-row,
@@ -2471,10 +2642,6 @@ a.header-search-toggle {
   .my-actions { order: 5; }
   .hierarchy { order: 6; }
 
-  .account-name {
-    display: none;
-  }
-
   .header-search {
     max-width: 240px;
   }
@@ -2484,6 +2651,10 @@ a.header-search-toggle {
   }
 }
 
+/* ========================================
+  DESKTOP LAYOUT (1024px or wider)
+  Uses multi-column layouts and wider spacing for larger screens 
+  ======================================== */
 @media (min-width: 1024px) {
   .glance-row,
   .main-columns {
@@ -2517,6 +2688,7 @@ a.header-search-toggle {
   }
 }
 
+/* Accessibility: Respect user preferences fpr reduced animation and motion */
 @media (prefers-reduced-motion: reduce) {
   .skip-link,
   .switcher-chevron {
@@ -2524,6 +2696,7 @@ a.header-search-toggle {
   }
 }
 
+/* Accessibility: Preserve visible boraders when high-contrast/forced-colors mode is enabled */
 @media (forced-colors: active) {
   .panel,
   .next-meeting,
@@ -3872,12 +4045,12 @@ a.header-search-toggle {
   }
 }
 
-html[data-theme='additional-dark'] .weaver-mark-live {
+html:is([data-theme='weaver-midnight'], [data-theme='weaver-depth'], [data-theme='additional-dark']) .weaver-mark-live {
   background: radial-gradient(circle, color-mix(in srgb, var(--scribe-light) 62%, transparent) 0%, transparent 72%);
 }
 
-html[data-theme='additional-dark'] .weaver-mark-live img,
-html[data-theme='additional-dark'] .weaver-mark-quiet {
+html:is([data-theme='weaver-midnight'], [data-theme='weaver-depth'], [data-theme='additional-dark']) .weaver-mark-live img,
+html:is([data-theme='weaver-midnight'], [data-theme='weaver-depth'], [data-theme='additional-dark']) .weaver-mark-quiet {
   animation-name: weaver-mark-alive-dark;
 }
 
@@ -3894,11 +4067,27 @@ html[data-theme='additional-dark'] .weaver-mark-quiet {
 }
 
 @media (max-width: 1023px) {
-  .meetings-index-grid,
   .room-layout,
   .field-row,
   .role-cards {
     grid-template-columns: 1fr;
+  }
+
+  /* Allow meeting panels to shrink without expanding the viewport. */
+  .meetings-index-grid {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+  }
+
+  .meetings-index-grid > .panel {
+    min-width: 0;
+  }
+
+  /* Contain horizontal scrolling within the meeting records table. */
+  .meetings-index-grid .table-scroll {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
   }
 }
 
@@ -4512,7 +4701,7 @@ html[data-theme='additional-dark'] .weaver-mark-quiet {
   cursor: pointer;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 767px) {
   .doc-drop,
   .doc-modal-grid {
     flex-direction: column;
@@ -4542,13 +4731,13 @@ html[data-theme='additional-dark'] .weaver-mark-quiet {
     flex-direction: column;
     align-items: stretch;
   }
-
-  .discussion-composer-grid {
-    display: flex;
-  }
 }
 
-/* Discussions */
+/* =============================================
+   DISCUSSIONS — BASE STYLES
+   Shared discussion starter, composer, and list presentation.
+   Responsive overrides are grouped below.
+  ======================================== */
 .discussion-starter,
 .discussion-composer {
   display: flex;
@@ -4561,10 +4750,64 @@ html[data-theme='additional-dark'] .weaver-mark-quiet {
 }
 
 .discussion-composer {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 1000;
+
+  width: min(750px, calc(100vw - 48px));
+  max-height: 90dvh;
+  overflow-y: auto;
+
+  transform: translate(-50%, -50%);
+
   flex-direction: column;
   align-items: stretch;
   gap: 16px;
   padding: 18px 18px 16px;
+
+  box-shadow: 0 16px 48px rgb(0 0 0 / 20%);
+}
+
+/* Discussion modal header icon */
+.discussions .discussion-header-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 20px;
+}
+
+/* Discussion modal close button */
+.discussions .discussion-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.discussions .discussion-close:hover {
+  background: var(--accent-bg);
+}
+
+.discussions .discussion-close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .discussion-starter-input {
@@ -4611,9 +4854,34 @@ html[data-theme='additional-dark'] .weaver-mark-quiet {
   font-size: 13px;
 }
 
+/* Desktop discussion modal header */
+.discussions .discussion-composer-head {
+  background: var(--accent-bg);
+  padding: 16px 18px;
+  margin: -18px -18px 0;
+  border-radius: 12px 12px 0 0;
+}
+
+/* Introductory instructions are mobile-only */
+.discussions .discussion-composer-intro {
+  display: none;
+}
+
+/* Desktop composer author information */
+.discussions .discussion-composer-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Hide mobile heading on desktop */
+.discussions .discussion-mobile-title {
+  display: none;
+}
+
 .discussion-composer-grid {
   display: grid;
-  grid-template-columns: minmax(220px, 280px) 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   align-items: start;
 }
@@ -4669,6 +4937,15 @@ html[data-theme='additional-dark'] .weaver-mark-quiet {
   border: 0;
   border-radius: 0;
   resize: vertical;
+}
+
+/* Guidance beneath the discussion description */
+.discussion-description-help {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
 }
 
 .discussion-toolbar {
@@ -4777,6 +5054,25 @@ html[data-theme='additional-dark'] .weaver-mark-quiet {
   color: var(--text);
 }
 
+/* Status colors distinguish published discussions from drafts */
+.discussion-card .discussion-status.is-open {
+  background: var(--tint-success);
+  color: var(--status-success);
+}
+
+.discussion-card .is-open .discussion-status-dot {
+  background: var(--status-success);
+}
+
+.discussion-card .discussion-status.is-draft {
+  background: var(--tint-warning);
+  color: var(--tint-text);
+}
+
+.discussion-card .is-draft .discussion-status-dot {
+  background: var(--status-warning);
+}
+
 .discussion-replies {
   gap: 6px;
   color: var(--text);
@@ -4787,6 +5083,547 @@ html[data-theme='additional-dark'] .weaver-mark-quiet {
   margin-left: auto;
 }
 
+/* Discussion list: desktop table and mobile card defaults */
+/* Hide mobile discussion cards on desktop */
+.discussion-mobile-list {
+  display: none;
+}
+
+/* Publication confirmation banner */
+.discussion-success {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  margin-bottom: 16px;
+  border: 1px solid var(--status-success);
+  border-radius: 10px;
+  background: var(--tint-success);
+  color: var(--status-success);
+}
+
+.discussion-success-icon {
+  font-size: 18px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.discussion-success strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.discussion-success p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Mobile discussion card layout */
+.discussion-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--accent-2);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.discussion-card-head,
+.discussion-card-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.discussion-card-head .docs-more {
+  margin-left: auto;
+}
+
+.discussion-card-content h2 {
+  margin: 0 0 4px;
+  color: var(--text-h);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.discussion-card-content p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.discussion-card-foot {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: var(--text);
+  font-size: 12px;
+}
+
+/* Author avatar uses the shared Hi-Fi color palette */
+.discussion-card .person-avatar {
+  background: var(--tint-blue-100);
+  color: var(--tint-text);
+  width: 28px;
+  height: 28px;
+  font-size: 11px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.discussion-card-activity {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* Hide mobile New button on desktop */
+.discussion-mobile-new {
+  display: none;
+}
+
+@keyframes discussion-slide-up {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .discussions .discussion-composer {
+    animation: none;
+  }
+}
+
+/* Composer form: helper text, notification controls, and backdrop */
+/* Subject helper text and character counter */
+.discussion-subject-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.discussion-subject-help {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.discussion-subject-footer .discussion-count {
+  flex-shrink: 0;
+}
+
+/* Notification switch */
+.discussions .discussion-notify {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--accent-bg);
+  cursor: pointer;
+}
+
+/* Visually hide checkbox while keeping it accessible */
+.discussions .discussion-notify input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* Notification checkbox shared across desktop and mobile */
+.discussions .discussion-notify {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  background: transparent;
+  min-height: 44px;
+  font-size: 13px;
+}
+
+.discussions .discussion-desktop-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.discussions .discussion-notify input:checked ~ .discussion-desktop-check::after {
+  content: "✓";
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.discussions .discussion-notify input:focus-visible ~ .discussion-desktop-check {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Highlight a newly published discussion */
+.discussion-card.is-new {
+  background: var(--tint-blue-50);
+  border-color: var(--brand-blue);
+  border-width: 2px;
+}
+
+.discussion-new-badge {
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--brand-navy);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .discussions .discussion-switch,
+  .discussions .discussion-switch::after {
+    transition: none;
+  }
+}
+
+/* =========================================
+  DISCUSSIONS - TABLET / DESKTOP (768px+)
+  Composer footer and notification checkbox presentation
+========================================== */
+/* Desktop discussion modal footer */
+@media (min-width: 768px) {
+  .discussions .discussion-composer-foot {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .discussions .discussion-composer-actions {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin-left: 0;
+    gap: 8px;
+  }
+
+  .discussions .discussion-composer-actions .discussion-cancel {
+    margin-right: auto;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    color: var(--text-muted);
+  }
+
+  .discussions .discussion-composer-actions .discussion-cancel:hover {
+    color: var(--text-h);
+    background: var(--accent-soft);
+  }
+}
+
+/* Notification checkbox shared across desktop and mobile */
+@media (min-width: 768px) {
+  .discussions .discussion-notify .discussion-switch {
+    display: none;
+  }
+
+  .discussions .discussion-desktop-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    border: 2px solid var(--accent);
+    border-radius: 4px;
+    background: var(--surface);
+  }
+
+  .discussions .discussion-notify input:checked ~ .discussion-desktop-check::after {
+    content: "✓";
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .discussions .discussion-notify input:focus-visible ~ .discussion-desktop-check {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Compact notification preference on mobile */
+@media (max-width: 767px) {
+  .discussions .discussion-notify {
+    background: transparent;
+    border-radius: 0;
+    padding: 8px 0;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    min-height: 44px;
+  }
+}
+
+/* ==========================================
+   DISCUSSIONS — MOBILE (up to 767px)
+   Bottom sheet, stacked form, and discussion card navigation.
+   ======================================= */
+  @media (max-width: 767px) {
+  /* Inline discussion composer for mobile */
+  .discussions .discussion-composer {
+    position: static;
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    width: 100%;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    padding: 16px;
+
+    overflow: visible;
+    box-sizing: border-box;
+
+    border: 1px solid var(--accent-2);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: none;
+    animation: none;
+  }
+
+  /* Inline composer does not require a modal backdrop */
+  .discussions:has(.discussion-composer)::before {
+    display: none;
+  }
+
+  /* Inline composer heading and close action */
+  .discussions .discussion-composer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+  }
+
+  /* Hide desktop author information */
+  .discussions .discussion-composer-head .discussion-composer-author {
+    display: none;
+  }
+
+  /* Show centered mobile title */
+  .discussions .discussion-composer-head .discussion-mobile-title {
+    display: block;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  /* Position Cancel on the left */
+  .discussions .discussion-composer-head .discussion-cancel {
+    position: absolute;
+    left: 0;
+    display: inline-flex;
+  }
+
+  .discussions .discussion-composer-intro {
+    display: block;
+    margin: 0;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* Stack the form fields */
+  .discussions .discussion-composer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Mobile: notification stays above, buttons stay at bottom */
+  .discussions .discussion-composer-foot {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex: 1;
+    gap: 16px;
+    margin-top: 0;
+  }
+
+
+  /* Mobile footer buttons */
+  .discussions .discussion-composer-actions {
+    display: flex;
+    width: 100%;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .discussions .discussion-composer-actions button {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 14px;
+  }
+
+  /* Mobile modal Cancel button */
+  .discussions .discussion-cancel {
+    width: auto;
+    height: auto;
+    padding: 8px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  /* Hide the footer Cancel button on mobile */
+  .discussions .discussion-composer-actions button:first-child {
+    display: none;
+  }
+
+  /* Hide desktop table */
+  .discussions .docs-table-card {
+    display: none;
+  }
+
+  /* Display mobile discussion cards */
+  .discussion-mobile-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Compact inline discussion starter */
+  .discussions .discussion-starter {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--accent-2);
+    border-radius: 12px;
+  }
+
+  .discussions .discussion-starter-input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
+  /* Compact creation button preserves space for the starter text */
+  .discussions .discussion-starter-add {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    padding: 0;
+    border-radius: 8px;
+  }
+
+  .discussions .discussion-starter-add span {
+    display: none;
+  }
+
+  .discussions .discussion-starter-input {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .discussions .discussion-starter .person-avatar {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    background: var(--accent-soft);
+    color: var(--text-h);
+  }
+
+  /* The inline starter replaces the heading action */
+  .discussions .discussion-mobile-new {
+    display: none;
+  }
+
+  /* Discussion titles remain accessible links */
+  .discussions .discussion-card-content h2 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .discussions .discussion-card-content h2 a:hover {
+    text-decoration: underline;
+  }
+
+  .discussions .discussion-card-content h2 a:focus-visible {
+    outline: 2px solid var(--primary, #4073aa);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Keep the heading and New button aligned */
+  .discussions .title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Keep discussion filters on one scrollable row */
+  .discussions .doc-filters {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    scrollbar-width: none;
+  }
+
+  .discussions .doc-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .discussions .doc-filters button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* Hide desktop sorting control on mobile */
+  .discussions .docs-select {
+    display: none;
+  }
+}
+
+/* =============================================
+  Dark Theme - Icon Adjustments
+  Adjust icon filters for visibility against dark backgrounds
+  ======================================== */
 html[data-theme='additional-dark'] .nav-item img,
 html[data-theme='additional-dark'] .workspace-switcher img,
 html[data-theme='additional-dark'] .workspace-name img,
@@ -4801,8 +5638,8 @@ html[data-theme='additional-dark'] .member-search img {
   filter: grayscale(1) invert(1);
 }
 
-html[data-theme='additional-dark'] .next-meeting .button-light img,
-html[data-theme='additional-dark'] .next-meeting .button-ghost img {
+html:is([data-theme='weaver-midnight'], [data-theme='weaver-depth'], [data-theme='additional-dark']) .next-meeting .button-light img,
+html:is([data-theme='weaver-midnight'], [data-theme='weaver-depth'], [data-theme='additional-dark']) .next-meeting .button-ghost img {
   filter: grayscale(1);
 }
 
@@ -5181,4 +6018,1102 @@ a.person-avatar.overflow {
 
 .profile-identity-actions .chip {
   background: #fff;
+}
+
+/* Mobile app shell: header, Create sheet, footer and navigation drawer */
+.mobile-header-account, 
+.create-menu .menu-panel .create-sheet-cancel,
+.site-footer.footer-legal-mobile {
+  display: none;
+}
+
+/* Preserve the existing desktop member avatar colors. */
+.member-stack .person-avatar {
+  background: var(--avatar-tone, #5a5a5a);
+}
+
+@media (max-width: 767px) {
+  /* Compact Create trigger and account avater */
+  .mobile-header-create .create-button {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--tint-text);
+    font-size: 0;
+  }
+
+  /* Keep the existing button label available to screen readers. */
+  .mobile-header-create .create-button > * {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .mobile-header-create .create-button::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px;
+    height: 16px;
+    background:
+      linear-gradient(currentColor, currentColor) center / 16px 2px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 2px 16px no-repeat;
+    pointer-events: none;
+  }
+
+  .mobile-header-account {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #17283b;
+    text-decoration: none;
+  }
+
+  .mobile-account-avatar {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--tint-blue-100);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+    .mobile-header-create:has(.menu-panel)::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 29;
+    background: rgb(17 17 17 / 45%);
+  }
+
+  .mobile-header-create .create-menu .menu-panel {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 30;
+    min-width: 0;
+    max-height: 85dvh;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 24px 16px calc(16px + env(safe-area-inset-bottom));
+    border-radius: 24px 24px 0 0;
+    animation: discussion-slide-up 550ms ease-out both;
+  }
+
+  .mobile-header-create .create-menu .menu-panel::before {
+    content: '';
+    display: block;
+    width: 44px;
+    height: 5px;
+    margin: -14px auto 14px;
+    border-radius: 999px;
+    background: var(--border);
+  }
+
+  .mobile-header-create .create-menu .menu-panel .create-sheet-cancel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 12px;
+    border: 1px solid var(--accent);
+  }
+
+  /* Compact two-column footer. */
+  .site-footer {
+    padding: 28px 20px;
+  }
+
+  .site-footer .footer-search,
+  .site-footer .footer-admin,
+  .site-footer .footer-legal-desktop {
+    display: none;
+  }
+
+  .site-footer .footer-top {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .site-footer .footer-brand {
+    align-self: flex-start;
+    font-size: 17px;
+  }
+
+  .site-footer .footer-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  .site-footer .footer-mark picture {
+    display: flex;
+  }
+
+  html[data-theme] .site-footer .footer-mark img,
+  .site-footer .footer-mark img {
+    width: 26px;
+    height: 26px;
+    filter: none;
+  }
+
+    .site-footer .footer-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 20px 0 18px;
+  }
+
+  .site-footer .footer-columns nav {
+    gap: 6px;
+  }
+
+  .site-footer .footer-columns a,
+  .site-footer .footer-legal-mobile {
+    color: #a5c3d7;
+  }
+
+  .site-footer .footer-legal-mobile {
+    display: block;
+    padding-top: 16px;
+    border-top: 1px solid rgb(255 255 255 / 70%);
+  }
+
+  /* Mobile header branding */
+  .site-header .brand {
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .site-header .brand-logo {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    background: #fff;
+    border-radius: 8px;
+  }
+
+  .brand-logo picture {
+    display: flex;
+  }
+
+  html[data-theme] .site-header .brand-logo img,
+  .site-header .brand-logo img {
+    width: 26px;
+    height: 26px;
+    filter: none;
+  }
+
+   .site-header .brand-name {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  /* Mobile navigation drawer */
+  .app.nav-open .site-header {
+    width: 80vw;
+    justify-content: space-between;
+  }
+
+  .app.nav-open .site-header .brand {
+    order: 1;
+    margin-left: 8px;
+  }
+
+  .app.nav-open .menu-toggle {
+    order: 2;
+    background: transparent;
+    flex-shrink: 0;
+  }
+
+  .app.nav-open .nav-backdrop {
+    inset: 0 0 0 80vw;
+    background: var(--chrome);
+  }
+
+  /* Mobile workspace switcher styling */
+  .sidebar .workspace-switcher {
+    align-items: center;
+    min-height: 50px;
+    gap: 10px;
+    padding: 10px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--accent-bg);
+  }
+
+  /* Keep workspace details compact and readable. */
+  .sidebar .workspace-name {
+    gap: 0;
+  }
+
+  .sidebar .workspace-name strong {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .sidebar .workspace-name span {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+
+  /* Hide the member icon while retaining the member count. */
+  .sidebar .workspace-switcher .workspace-name img {
+    display: none;
+  }
+
+  /* Point right when closed and down when expanded. */
+  .sidebar .workspace-switcher .switcher-chevron {
+    margin-top: 0;
+    transform: rotate(-90deg);
+  }
+
+  .sidebar .workspace-switcher-block.is-open .switcher-chevron {
+    transform: rotate(0deg);
+  }
+
+  /* Maintain a continuous background when expanded. */
+  .sidebar .workspace-children {
+    border: 0;
+    margin-top: 0;
+    background: var(--accent-bg);
+  }
+
+  /* Mobile sidebar spacing and hierarchy */
+  .sidebar .primary-navigation {
+    gap: 10px;
+  }
+
+  .sidebar .primary-navigation nav {
+    gap: 0;
+  }
+
+  .sidebar .nav-item {
+    padding: 8px 12px;
+    min-height: 44px;
+    font-size: 14px;
+    color: var(--text-h);
+  }
+
+  .sidebar .sidebar-workspace-heading {
+    margin-top: 0;
+    padding: 14px 12px 8px;
+    border-top: 1px solid var(--border);
+  }
+
+  .sidebar .workspace-description {
+    margin: 6px 0 0;
+    font-size: 11px;
+    line-height: 1.3;
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+
+  .sidebar nav[aria-label="Organization"] {
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .sidebar .sidebar-workspace-heading .section-label {
+    padding-left: 0;
+  }
+
+  .sidebar .sidebar-top {
+    margin-bottom: 8px;
+  }
+
+  /* Full-width, theme-aware Ask Weaver button on mobile. */
+  .sidebar .ask-weaver {
+  width: 100%;
+  height: 44px;
+  margin: auto 0 4px;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--text-h);
+}
+
+  /* Replace the fixed-size desktop artwork on mobile. */
+  .sidebar .ask-weaver .ask-weaver-label,
+  .sidebar .ask-weaver .ask-weaver-mark {
+    display: none;
+  }
+
+  .sidebar .ask-weaver-mobile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* Match the mobile workspace background in the Indigo theme. */
+  html[data-theme='weaver-indigo'] .main-content {
+    background: #fff;
+}
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .mobile-header-create .create-menu .menu-panel {
+    animation: none;
+  }
+}
+
+/* Fit the SVG wordmark beside the mobile header controls. */
+@media (max-width: 767px) {
+  .site-header .brand {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .site-header img.brand-name {
+    display: block;
+    width: clamp(76px, 26vw, 112px);
+    min-width: 0;
+    height: auto;
+  }
+}
+
+/* Workspace task summary is exclusive to the mobile layout. */
+.workspace-tasks {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .home-grid .workspace-tasks {
+    display: block;
+  }
+
+  .workspace-task-list {
+    list-style: none;
+    margin: 12px 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .workspace-task-row {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--brand-blue);
+    border-radius: 8px;
+  }
+
+  .workspace-task-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .workspace-task-details strong {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .workspace-task-details span {
+    font-size: 12px;
+    opacity: 0.75;
+  }
+
+  .workspace-add-task {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  /* Consistent heading icons across mobile workspace cards. */
+  .workspace-tasks .card-heading h2 > img,
+  .people-card .card-heading h2 > img,
+  .recent-updates .card-heading h2 > img,
+  .hierarchy .card-heading h2 > img {
+    box-sizing: content-box;
+    width: 16px;
+    height: 16px;
+    padding: 6px;
+    background: var(--accent-soft);
+    border-radius: 8px;
+    flex-shrink: 0;
+    filter: none;
+  }
+
+  /* Consistent mobile workspace card surfaces and spacing. */
+  .workspace-tasks,
+  .people-card,
+  .recent-updates,
+  .hierarchy {
+    background: var(--surface);
+    border: 1px solid var(--accent-2);
+    border-radius: 12px;
+    padding: 12px;
+  }
+
+  .people-card .people-you {
+    background: var(--accent-soft);
+    border-radius: 8px;
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .people-card .people-you-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .people-card .people-you-text strong {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .people-card .people-role-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .people-card .people-role-badge {
+    display: inline-flex;
+    background: var(--text);
+    color: var(--surface);
+    border-radius: 20px;
+    padding: 3px 9px;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .people-card .people-watching {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+  }
+
+  /* Highlight the current user and distinguish other members. */
+  .people-card .people-you .person-avatar {
+    background: var(--text);
+    color: var(--surface);
+  }
+
+  .people-card .member-stack .person-avatar {
+    background: var(--accent-soft);
+    color: var(--text);
+    border: 2px solid var(--surface);
+  }
+
+  /* Align member search and invitation controls on mobile. */
+  .people-card .people-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .people-card .member-search,
+  .people-card .invite-member {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    border: 1px solid var(--accent-2);
+    border-radius: 8px;
+    box-sizing: border-box;
+  }
+
+  .people-card .member-search input {
+    width: 100%;
+    min-width: 0;
+    font-size: 12px;
+  }
+
+  .people-card .invite-member {
+    font-size: 12px;
+    justify-content: center;
+  }
+
+    /* Mobile Recent Updates filters. */
+  .recent-updates .update-tabs {
+    gap: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .recent-updates .update-tabs button {
+    padding: 0 10px;
+    border: 1px solid var(--accent-2);
+    border-radius: 20px;
+    background: var(--surface);
+    color: var(--text-h);
+    font-size: 11px;
+  }
+
+  .recent-updates .update-tabs button.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* Arrange update titles and metadata across two rows. */
+  .recent-updates .update-row {
+    display: grid;
+    grid-template-columns: 32px auto minmax(0, 1fr) 16px;
+    grid-template-rows: auto auto;
+    gap: 4px 8px;
+    padding: 8px 0;
+  }
+
+  .recent-updates .icon-tile {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+  }
+
+  .recent-updates .icon-tile img {
+    filter: brightness(0.5);
+  }
+
+  .recent-updates .update-text {
+    grid-column: 2 / 4;
+    grid-row: 1;
+  }
+
+  .recent-updates .update-text strong {
+    font-size: 13px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .recent-updates .update-row .tag {
+    display: inline-flex;
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    border-radius: 6px;
+    font-size: 10px;
+    padding: 3px 8px;
+    min-height: 0;
+    line-height: 1.4;
+  }
+
+  .recent-updates .update-row time {
+    display: block;
+    grid-column: 3;
+    grid-row: 2;
+    width: auto;
+    font-size: 11px;
+    text-align: left;
+  }
+
+  .recent-updates .update-row > img {
+    grid-column: 4;
+    grid-row: 1 / 3;
+  }
+
+  .recent-updates .view-all {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+    /* Apply official UI tints to update categories. */
+  .recent-updates .update-meeting {
+    --update-bg: var(--tint-blue-100);
+  }
+
+  .recent-updates .update-discussion {
+    --update-bg: var(--tint-aqua);
+  }
+
+  .recent-updates .update-slides {
+    --update-bg: var(--tint-mauve);
+  }
+
+  .recent-updates .update-image {
+    --update-bg: var(--tint-success);
+  }
+
+  .recent-updates .update-doc {
+    --update-bg: var(--tint-blue-50);
+  }
+
+  .recent-updates .update-row .icon-tile,
+  .recent-updates .update-row .tag {
+    background: var(--update-bg, var(--tint-blue-50));
+    color: var(--tint-text);
+  }
+
+    /* Simplify the workspace hierarchy for mobile screens. */
+  .hierarchy .hierarchy-tree {
+    gap: 4px;
+  }
+
+  .hierarchy .hierarchy-row {
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 8px;
+  }
+
+  /* Preserve indentation to communicate workspace relationships. */
+  .hierarchy .hierarchy-row.level-1 {
+    padding-left: 28px;
+  }
+
+  .hierarchy .hierarchy-row.level-2 {
+    padding-left: 44px;
+  }
+
+  /* Remove desktop tree connector lines. */
+  .hierarchy .hierarchy-row::before,
+  .hierarchy .hierarchy-row::after {
+    display: none;
+  }
+
+  .hierarchy .hierarchy-row.current {
+    background: var(--accent-bg);
+  }
+
+  .hierarchy .node {
+    width: 11px;
+    height: 11px;
+    margin-top: 0;
+    border: 2px solid var(--text-h);
+    border-radius: 50%;
+    background: transparent;
+  }
+
+  .hierarchy .node.filled {
+    background: var(--text-h);
+  }
+
+  .hierarchy .hierarchy-row strong {
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .hierarchy .hierarchy-row.current strong {
+    font-weight: 600;
+  }
+
+  .hierarchy .view-all {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* Supporting information beneath workspace membership controls. */
+  .workspace-introduction .workspace-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 0;
+  }
+
+  .workspace-introduction .watch-description {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .workspace-introduction .workspace-details .description {
+    display: block;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text);
+    margin: 0;
+  }
+
+  /* Keep the mobile hierarchy compact while preserving desktop details. */
+  .hierarchy .hierarchy-detail {
+    display: none;
+  }
+}
+
+/* Meeting records: preserve the desktop table by default. */
+.meeting-records-mobile {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  /* Replace the wide table with stacked cards on mobile. */
+  .meetings-index-grid .table-scroll {
+    display: none;
+  }
+
+  .meeting-records-mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  .meeting-record-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+  }
+
+  .meeting-record-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .meeting-record-title {
+    min-width: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .meeting-record-header .gear-btn {
+    flex-shrink: 0;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .meeting-record-description {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .meeting-record-details {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .meeting-record-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .meeting-record-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--brand-blue);
+  }
+  
+}
+
+/* Improve meeting settings icon visibility across screen sizes. */
+.meetings-index-grid .gear-btn,
+.meeting-hub .gear-btn {
+  font-size: 28px;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Meetings hub */
+.meeting-hub-head,
+.meeting-hub-title,
+.meeting-rail-top,
+.meeting-cal-bar,
+.meeting-hub-live {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.meeting-hub-head {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.meeting-hub-title h1 {
+  margin: 0;
+}
+
+.meeting-hub-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e7f0fb;
+  color: #2f7bb1;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.meeting-hub-create,
+.meeting-hub-add,
+.meeting-hub-join {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.meeting-hub-create,
+.meeting-hub-add {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: #152033;
+  border-color: #152033;
+  color: #fff;
+}
+
+.meeting-hub-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+  gap: 16px;
+  align-items: start;
+}
+
+.meeting-hub-main,
+.meeting-hub-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.meeting-hub-live {
+  flex-direction: row;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  background: #152033;
+  border-radius: 16px;
+}
+
+.meeting-hub-live h2,
+.meeting-hub-live p {
+  color: #fff;
+}
+
+.meeting-hub-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  letter-spacing: 0.08em;
+}
+
+.meeting-hub-kicker.is-live::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3dd68c;
+}
+
+.meeting-hub-join,
+.meeting-hub-live .meeting-hub-join {
+  min-width: 148px;
+  background: #2f7bb1;
+  border-color: transparent;
+  color: #fff;
+}
+
+.meeting-hub-people {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+.meeting-hub-count {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.meeting-hub .records-table td strong,
+.meeting-hub .records-table td span {
+  display: block;
+}
+
+.meeting-hub .records-table td span,
+.meeting-summary-copy,
+.meeting-rail-detail,
+.meeting-cal-note {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.meeting-summary-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.meeting-summary-copy {
+  max-width: 46ch;
+  margin: 6px 0 0;
+}
+
+.meeting-hub .status-completed,
+.meeting-hub .status-running {
+  background: #e7f6ee;
+  color: #1f8a4c;
+}
+
+.meeting-hub .status-planned,
+.meeting-hub .status-scheduled {
+  background: #e7f0fb;
+  color: #2f7bb1;
+}
+
+.meeting-cal-note {
+  margin: 0 0 10px;
+}
+
+.meeting-cal-bar {
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.meeting-cal-bar button,
+.meeting-cal-day {
+  border: 0;
+  background: transparent;
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+.meeting-cal-bar button {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-size: 18px;
+}
+
+.meeting-cal-week,
+.meeting-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+}
+
+.meeting-cal-week {
+  margin-bottom: 4px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.meeting-cal-day {
+  height: 32px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.meeting-cal-day.is-outside {
+  color: #b7c0cb;
+}
+
+.meeting-cal-day.has-meeting {
+  font-weight: 700;
+  box-shadow: inset 0 -2px 0 #2f7bb1;
+}
+
+.meeting-cal-day.is-selected {
+  background: #152033;
+  color: #fff;
+  box-shadow: none;
+}
+
+.meeting-rail-card h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.meeting-rail-top {
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.meeting-rail-card p {
+  margin: 6px 0;
+}
+
+.meeting-rail-detail {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.meeting-hub-add {
+  width: 100%;
+}
+
+@media (max-width: 1023px) {
+  .meeting-hub-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .meeting-hub .table-scroll {
+    display: none;
+  }
 }
